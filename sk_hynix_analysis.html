@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK하이닉스(000660) 종합 분석 리포트 | 2026.06.21</title>
+<style>
+  :root{
+    --navy:#0d1b3e; --blue:#1a3a7a; --accent:#c8102e; --gold:#b8860b;
+    --ink:#1a1a1a; --sub:#5a6273; --line:#e3e7ef; --bg:#f5f6fa;
+    --green:#137333; --red:#c8102e; --amber:#b06f00;
+    --soft:#eef2fb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.7; font-size:15px;}
+  .page{max-width:980px; margin:0 auto; background:#fff; box-shadow:0 2px 24px rgba(13,27,62,.08);}
+  /* Header */
+  header{background:linear-gradient(135deg,var(--navy),var(--blue)); color:#fff; padding:38px 46px 30px;}
+  .firm{font-size:13px; letter-spacing:3px; opacity:.85; font-weight:600}
+  header h1{font-size:30px; margin:10px 0 4px; font-weight:800; letter-spacing:-.5px}
+  .ticker{font-size:15px; opacity:.9}
+  .hd-meta{display:flex; gap:26px; margin-top:18px; flex-wrap:wrap; font-size:13px}
+  .hd-meta div span{display:block; opacity:.7; font-size:11px; letter-spacing:1px}
+  .hd-meta div b{font-size:16px; font-weight:700}
+  /* rating strip */
+  .ratingbar{display:flex; align-items:stretch; border-bottom:1px solid var(--line)}
+  .rating-main{background:var(--amber); color:#fff; padding:18px 30px; min-width:230px}
+  .rating-main .lab{font-size:11px; letter-spacing:2px; opacity:.9}
+  .rating-main .val{font-size:24px; font-weight:800; margin-top:2px}
+  .rating-main .sub{font-size:12px; opacity:.92}
+  .rating-cells{display:flex; flex:1}
+  .rcell{flex:1; padding:14px 18px; border-left:1px solid var(--line)}
+  .rcell .lab{font-size:11px; color:var(--sub); letter-spacing:.5px}
+  .rcell .val{font-size:18px; font-weight:800; color:var(--navy)}
+  .rcell .val small{font-size:12px; font-weight:600; color:var(--sub)}
+  section{padding:30px 46px; border-bottom:1px solid var(--line)}
+  h2{font-size:19px; color:var(--navy); font-weight:800; margin-bottom:14px;
+    padding-left:12px; border-left:5px solid var(--accent)}
+  h3{font-size:15px; color:var(--blue); font-weight:700; margin:18px 0 8px}
+  p{margin-bottom:10px}
+  .lead{font-size:15.5px; background:var(--soft); border-radius:10px; padding:16px 20px; color:var(--navy)}
+  table{width:100%; border-collapse:collapse; margin:12px 0; font-size:14px}
+  th,td{padding:10px 12px; text-align:center; border-bottom:1px solid var(--line)}
+  th{background:var(--navy); color:#fff; font-weight:700; font-size:13px}
+  td.l,th.l{text-align:left}
+  tbody tr:nth-child(even){background:#fafbfe}
+  .tag{display:inline-block; padding:2px 9px; border-radius:20px; font-size:12px; font-weight:700}
+  .t-buy{background:#e6f4ea; color:var(--green)} .t-hold{background:#fff3d6; color:var(--amber)}
+  .t-sell{background:#fde8ea; color:var(--red)}
+  .hl{color:var(--accent); font-weight:800}
+  .pos{color:var(--green); font-weight:700} .neg{color:var(--red); font-weight:700}
+  /* bar chart */
+  .chart{margin:16px 0}
+  .barrow{display:flex; align-items:center; margin:7px 0; font-size:13px}
+  .barrow .name{width:120px; font-weight:700; color:var(--navy)}
+  .bartrack{flex:1; background:#eef1f7; border-radius:6px; height:26px; position:relative; overflow:hidden}
+  .barfill{height:100%; border-radius:6px; display:flex; align-items:center; justify-content:flex-end;
+    padding-right:9px; color:#fff; font-weight:700; font-size:12px; white-space:nowrap}
+  .legend{font-size:12px; color:var(--sub); margin-top:6px}
+  /* price ladder */
+  .ladder{margin:14px 0}
+  .lrow{display:grid; grid-template-columns:70px 1fr 92px; gap:0; align-items:center; margin:4px 0}
+  .lstage{font-weight:800; color:#fff; text-align:center; padding:9px 4px; border-radius:6px 0 0 6px; font-size:12px}
+  .lbar{height:38px; position:relative; background:#eef1f7}
+  .lbar .seg{height:100%; display:flex; align-items:center; padding-left:12px; color:var(--navy); font-weight:700; font-size:13px; border-radius:0}
+  .lwt{text-align:center; font-weight:800; color:var(--navy); background:#eef2fb; padding:9px 4px; border-radius:0 6px 6px 0; font-size:13px}
+  .note{font-size:12.5px; color:var(--sub); background:#fbfbfd; border:1px dashed var(--line); border-radius:8px; padding:12px 14px; margin-top:10px}
+  .cols{display:grep; }
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .card{border:1px solid var(--line); border-radius:10px; padding:16px 18px}
+  .card h4{font-size:14px; color:var(--navy); margin-bottom:8px}
+  ul{margin:6px 0 10px 20px} li{margin-bottom:5px}
+  .kpi{display:flex; gap:14px; flex-wrap:wrap; margin:6px 0}
+  .kpibox{flex:1; min-width:150px; background:var(--soft); border-radius:10px; padding:14px 16px}
+  .kpibox .l{font-size:12px; color:var(--sub)} .kpibox .v{font-size:21px; font-weight:800; color:var(--navy)}
+  .disc{font-size:12px; color:var(--sub); background:#fafafa}
+  footer{padding:20px 46px; font-size:12px; color:var(--sub); background:#0d1b3e; color:#cfd6e6}
+  footer a{color:#9db4e8}
+  .src a{color:var(--blue); font-size:12.5px}
+  .src li{margin-bottom:3px}
+  @media(max-width:680px){.two{grid-template-columns:1fr}.hd-meta{gap:14px}section{padding:22px}}
+  @media print{body{background:#fff}.page{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="firm">EQUITY RESEARCH · 반도체/메모리</div>
+  <h1>SK하이닉스 <span style="font-weight:400;font-size:20px">(KOSPI 000660)</span></h1>
+  <div class="ticker">AI 메모리 슈퍼사이클의 정점 논쟁 — 추격 대신 '역피라미드 분할매수'</div>
+  <div class="hd-meta">
+    <div><span>리포트 일자</span><b>2026.06.21</b></div>
+    <div><span>최근 종가(6/19)</span><b>2,891,000원</b></div>
+    <div><span>섹터</span><b>메모리 반도체</b></div>
+    <div><span>HBM 점유율</span><b>약 50~61% (1위)</b></div>
+  </div>
+</header>
+
+<!-- RATING STRIP -->
+<div class="ratingbar">
+  <div class="rating-main">
+    <div class="lab">INVESTMENT VIEW</div>
+    <div class="val">분할매수 / 추격금지</div>
+    <div class="sub">현 시점 신규 비중 0% · 조정 시 단계 진입</div>
+  </div>
+  <div class="rating-cells">
+    <div class="rcell"><div class="lab">1차 진입가</div><div class="val">2,430,000<small>원 (-16%)</small></div></div>
+    <div class="rcell"><div class="lab">집중 매수대</div><div class="val">1,780,000<small>원대 (-38%)</small></div></div>
+    <div class="rcell"><div class="lab">가치 하단</div><div class="val">1,480,000<small>원 (내재가치)</small></div></div>
+  </div>
+</div>
+
+<!-- EXEC SUMMARY -->
+<section>
+  <h2>핵심 결론 (Executive Summary)</h2>
+  <p class="lead">
+    SK하이닉스는 <b>HBM 주도 AI 슈퍼사이클</b>의 한복판에서 사상 최고 실적(26.1Q 영업이익률 72%)을 기록 중이다.
+    선행 PER 약 6~9배는 표면적으로 '싸 보이지만', 이는 <b class="hl">사이클 정점의 피크 이익이 만든 착시(밸류 트랩)</b>다.
+    반면 PBR은 약 4~5배로 <b class="hl">과거 메모리 피크 구간을 상회</b>하는 과열 신호를 보낸다.
+    현재가(약 289만원, ATH)는 신규 진입 구간이 아니며, <b>-16%/-28%/-38%/-50% 구간으로 갈수록 비중을 키우는
+    역피라미드 분할매수</b>가 '실적 정점·밸류 과열' 국면에 가장 부합하는 전략이다.
+  </p>
+  <div class="kpi" style="margin-top:14px">
+    <div class="kpibox"><div class="l">투자의견</div><div class="v">분할매수 대기</div></div>
+    <div class="kpibox"><div class="l">현재 권장 비중</div><div class="v">0%</div></div>
+    <div class="kpibox"><div class="l">전량 매수 시 평단(추정)</div><div class="v">약 174만원</div></div>
+    <div class="kpibox"><div class="l">평단 ↔ 현재가</div><div class="v neg">-40%</div></div>
+  </div>
+</section>
+
+<!-- SNAPSHOT -->
+<section>
+  <h2>1. 현재 밸류에이션 스냅샷</h2>
+  <table>
+    <thead><tr><th class="l">지표</th><th>수치</th><th>해석</th></tr></thead>
+    <tbody>
+      <tr><td class="l">최근 종가 (6/19 금)</td><td><b>2,891,000원</b></td><td>사상 최고가(ATH)</td></tr>
+      <tr><td class="l">최근 거래 범위</td><td>2,556,000~2,738,000원</td><td>6월 후반 변동폭</td></tr>
+      <tr><td class="l">선행 PER</td><td>약 6~9배</td><td><span class="tag t-buy">싸 보임</span> 단, 피크이익 착시</td></tr>
+      <tr><td class="l">PBR</td><td>약 4~5배</td><td><span class="tag t-sell">과열</span> 역사적 피크 상회</td></tr>
+      <tr><td class="l">26.1Q 매출 / 영업이익</td><td>52.6조 / 37.6조</td><td>분기 사상 최대</td></tr>
+      <tr><td class="l">영업이익률(OPM)</td><td><b>72%</b></td><td>구조적 유지 난이도 높은 피크 수익성</td></tr>
+      <tr><td class="l">내재가치(DCF, 외부모델)</td><td>약 1,483,585원</td><td>현재가 대비 약 -49%</td></tr>
+    </tbody>
+  </table>
+  <div class="note">※ 소스(증권·금융 사이트)마다 PER·BPS·연간 영업이익 전망 편차가 큼. 본 리포트는 보수적 범위를 병기함.</div>
+</section>
+
+<!-- THESIS -->
+<section>
+  <h2>2. 핵심 논리: "PER 9배라 싸다"는 함정</h2>
+  <p>메모리 반도체는 대표적 <b>시클리컬(경기민감)</b> 업종으로, PER이 일반 주식과 <b>정반대</b>로 움직인다.</p>
+  <div class="two">
+    <div class="card" style="border-color:#f3c9cf">
+      <h4>⚠️ 이익 정점(Peak) — 지금</h4>
+      <p style="font-size:13.5px">분모(이익) 폭발 → PER 최저로 보임 → <b class="neg">실제로는 가장 위험한 매수 시점</b>. OPM 72%는 정점 신호.</p>
+    </div>
+    <div class="card" style="border-color:#bfe3c9">
+      <h4>✅ 이익 바닥(Trough)</h4>
+      <p style="font-size:13.5px">분모 축소 → PER 최고로 보임 → <b class="pos">실제로는 가장 안전한 매수 구간</b>.</p>
+    </div>
+  </div>
+  <p style="margin-top:12px">➡️ <b>메모리주는 PER로 타이밍을 잡으면 안 된다. PBR과 사이클 위치로 판단해야 한다.</b>
+  현재 "피크 이익 × 낮은 PER" 조합은 전형적 밸류 트랩 구도이며, 고객의 '실적 지속 불가' 직관과 일치한다.</p>
+
+  <h3>PBR 관점 — 과열이 맞다</h3>
+  <ul>
+    <li>현재 PBR <b>약 4~5배</b>로 과거 메모리 피크(통상 ~2배)를 크게 상회.</li>
+    <li>낙관론: HBM 공급제약 → 가격 하방경직 → <b>'PBR 재평가(re-rating)' 패러다임 전환</b> 주장.</li>
+    <li>비관론: 외부 DCF 내재가치 <b>약 148만원</b> — 현재가 대비 약 49% 고평가.</li>
+  </ul>
+  <p>낙관·비관 간극이 극단적으로 벌어진 국면 → <b>일괄 매수 금지, 분할로 변동성 흡수</b>가 정석.</p>
+</section>
+
+<!-- PEER COMPARISON -->
+<section>
+  <h2>3. 동종업체 밸류에이션 비교 (SK하이닉스 · 삼성전자 · 마이크론)</h2>
+  <table>
+    <thead><tr><th class="l">기업</th><th>선행 PER</th><th>PBR(적정/현재)</th><th>OPM</th><th>HBM 점유율</th><th>HBM4 공급</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>SK하이닉스</b></td><td>약 5.7~9배</td><td>약 4.1~5배</td><td><b>71.5%</b></td><td>50~61%</td><td><span class="tag t-buy">가능</span></td></tr>
+      <tr><td class="l">삼성전자</td><td>약 6.8배</td><td>약 2.7배</td><td>42.8%</td><td>35~40%</td><td><span class="tag t-buy">가능</span></td></tr>
+      <tr><td class="l">마이크론(MU)</td><td>약 5.7~10.7배</td><td>—</td><td>—</td><td>5~10%</td><td><span class="tag t-sell">제외</span></td></tr>
+    </tbody>
+  </table>
+  <div class="legend">※ Nvidia 차세대 Vera Rubin의 HBM4 공급사는 SK하이닉스·삼성으로 제한, 마이크론 제외. SK하이닉스는 수익성·점유율 모두 1위.</div>
+
+  <h3>영업이익률(OPM) 비교 — SK하이닉스의 압도적 우위</h3>
+  <div class="chart">
+    <div class="barrow"><div class="name">SK하이닉스</div><div class="bartrack"><div class="barfill" style="width:96%;background:linear-gradient(90deg,#1a3a7a,#c8102e)">71.5%</div></div></div>
+    <div class="barrow"><div class="name">삼성전자</div><div class="bartrack"><div class="barfill" style="width:57%;background:linear-gradient(90deg,#1a3a7a,#3f6fc4)">42.8%</div></div></div>
+    <div class="barrow"><div class="name">마이크론</div><div class="bartrack"><div class="barfill" style="width:40%;background:#8a93a6">N/A(추정)</div></div></div>
+  </div>
+
+  <h3>HBM 시장 점유율</h3>
+  <div class="chart">
+    <div class="barrow"><div class="name">SK하이닉스</div><div class="bartrack"><div class="barfill" style="width:61%;background:#c8102e">~50-61%</div></div></div>
+    <div class="barrow"><div class="name">삼성전자</div><div class="bartrack"><div class="barfill" style="width:40%;background:#1a3a7a">~35-40%</div></div></div>
+    <div class="barrow"><div class="name">마이크론</div><div class="bartrack"><div class="barfill" style="width:10%;background:#8a93a6">~5-10%</div></div></div>
+  </div>
+  <p style="margin-top:8px;font-size:13.5px"><b>시사점:</b> SK하이닉스는 펀더멘털(수익성·점유율) 최강이나, 그만큼 <b>주가에 프리미엄이 선반영</b>되어 있어
+  밸류에이션 부담은 가장 크다. "좋은 기업 ≠ 좋은 매수가"이며, 진입 <b>가격</b>이 관건이다.</p>
+</section>
+
+<!-- PHASED BUYING -->
+<section>
+  <h2>4. 분할매수 전략 — 역피라미드 5단계</h2>
+  <p>ATH(2,891,000원) 대비 조정폭 + PBR 밴드를 결합. <b>핵심: 떨어질수록 비중 확대.</b></p>
+  <table>
+    <thead><tr><th>단계</th><th>매수 가격대</th><th>ATH 대비</th><th>의미 / 트리거</th><th>비중</th></tr></thead>
+    <tbody>
+      <tr><td><b>0 (현재)</b></td><td>2,890,000 부근</td><td>0%</td><td class="l">추격 금지 · 관망</td><td><b>0%</b></td></tr>
+      <tr><td><b>1 (탐색)</b></td><td>2,400,000~2,460,000</td><td>-15~17%</td><td class="l">1차 의미있는 조정, 소량</td><td>10%</td></tr>
+      <tr><td><b>2 (본격)</b></td><td>2,020,000~2,170,000</td><td>-25~30%</td><td class="l">건전한 강세장 조정폭</td><td>20%</td></tr>
+      <tr><td><b>3 (핵심)</b></td><td>1,780,000~1,850,000</td><td>-36~38%</td><td class="l">사이클 우려 확산(피보 0.382)</td><td>30%</td></tr>
+      <tr><td><b>4 (가치)</b></td><td>1,450,000~1,550,000</td><td>-47~50%</td><td class="l">내재가치 도달, 진짜 저가</td><td>30%</td></tr>
+      <tr><td><b>예비</b></td><td>1,450,000 이하</td><td>-50%+</td><td class="l">사이클 하강 확정 시 추가</td><td>10%</td></tr>
+    </tbody>
+  </table>
+
+  <h3>가격 사다리 시각화 (낮을수록 비중↑)</h3>
+  <div class="ladder">
+    <div class="lrow"><div class="lstage" style="background:#8a93a6">0단계</div><div class="lbar"><div class="seg" style="width:100%;background:#dfe3ec">2,890,000원 · 관망(ATH)</div></div><div class="lwt">0%</div></div>
+    <div class="lrow"><div class="lstage" style="background:#3f6fc4">1단계</div><div class="lbar"><div class="seg" style="width:84%;background:#cfdcf3">2,430,000원 · 탐색</div></div><div class="lwt">10%</div></div>
+    <div class="lrow"><div class="lstage" style="background:#1a3a7a">2단계</div><div class="lbar"><div class="seg" style="width:72%;background:#b9cbed">2,095,000원 · 본격</div></div><div class="lwt">20%</div></div>
+    <div class="lrow"><div class="lstage" style="background:#142e63">3단계</div><div class="lbar"><div class="seg" style="width:62%;background:#9bb6e6;color:#fff">1,815,000원 · 핵심</div></div><div class="lwt">30%</div></div>
+    <div class="lrow"><div class="lstage" style="background:#c8102e">4단계</div><div class="lbar"><div class="seg" style="width:52%;background:#e08; background:linear-gradient(90deg,#c8102e,#e26);color:#fff">1,500,000원 · 가치</div></div><div class="lwt">30%</div></div>
+    <div class="lrow"><div class="lstage" style="background:#7a0a1d">예비</div><div class="lbar"><div class="seg" style="width:44%;background:#7a0a1d;color:#fff">1,400,000원 이하</div></div><div class="lwt">10%</div></div>
+  </div>
+  <div class="note">
+    운용 팁 · 가격 도달 = 자동 매수가 아님. <b>도달 + 거래량 안정/반등 확인 후</b> 분할 진입(떨어지는 칼날 회피).
+    조정 없이 상승하면 1단계(10%) 기회비용만 발생 → FOMO 추격보다 감내가 합리적.
+  </div>
+</section>
+
+<!-- SIMULATION -->
+<section>
+  <h2>5. 투자금 시뮬레이션 (총 1,000만원 가정)</h2>
+  <table>
+    <thead><tr><th>단계</th><th>대표 매수가</th><th>투입금액</th><th>매수주식(추정)</th></tr></thead>
+    <tbody>
+      <tr><td>1단계 (10%)</td><td>2,430,000</td><td>1,000,000</td><td>약 0.41주</td></tr>
+      <tr><td>2단계 (20%)</td><td>2,095,000</td><td>2,000,000</td><td>약 0.95주</td></tr>
+      <tr><td>3단계 (30%)</td><td>1,815,000</td><td>3,000,000</td><td>약 1.65주</td></tr>
+      <tr><td>4단계 (30%)</td><td>1,500,000</td><td>3,000,000</td><td>약 2.00주</td></tr>
+      <tr><td>예비 (10%)</td><td>1,400,000</td><td>1,000,000</td><td>약 0.71주</td></tr>
+      <tr style="background:#eef2fb"><td><b>합계/평단</b></td><td><b>평단 ≈ 1,744,000</b></td><td><b>10,000,000</b></td><td><b>약 5.73주</b></td></tr>
+    </tbody>
+  </table>
+  <div class="two" style="margin-top:12px">
+    <div class="card">
+      <h4>시나리오 A — 전량 체결(깊은 조정)</h4>
+      <p style="font-size:13.5px">평균단가 <b class="pos">약 174만원</b> (현재가 -40%).
+      이후 ATH 회복 시 수익률 <b class="pos">+66%</b>. 분할의 핵심 효과 = 진입가 대폭 하향.</p>
+    </div>
+    <div class="card">
+      <h4>시나리오 B — 1·2단계만 체결(얕은 조정)</h4>
+      <p style="font-size:13.5px">투입 300만원, 평단 <b>약 220만원</b>. 미체결 현금 700만원 보유 →
+      추가 하락 시 탄약 확보, 미하락 시 소폭만 참여(리스크 통제).</p>
+    </div>
+  </div>
+  <div class="note">※ 한국 시장 소수점(소수단위) 매매 가능 가정. 실제 체결가·세금·수수료 미반영. 단가는 단계별 대표값.</div>
+</section>
+
+<!-- MONITORING -->
+<section>
+  <h2>6. 모니터링 지표 (매수 가속 / 중단 신호)</h2>
+  <div class="two">
+    <div class="card">
+      <h4 class="pos">▲ 긍정 (프리미엄 유지)</h4>
+      <ul>
+        <li>DRAM/NAND ASP 상승 지속 (26년 D램 ASP +33% 전망)</li>
+        <li>HBM4 양산 일정 정상 램프업</li>
+        <li>북미 빅테크 AI 캐펙스 가이던스 상향</li>
+        <li>HBM 2026년 물량 완판(계약 선확정)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 class="neg">▼ 경고 (매수 중단/매도)</h4>
+      <ul>
+        <li>메모리 재고 증가 전환 · 가동률 하락</li>
+        <li>분기 영업이익률 72% → 하락 전환(피크아웃)</li>
+        <li>ASP 상승세 둔화/하락</li>
+        <li>HBM4 전환 지연 · 경쟁사 점유율 잠식</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RISK / DISCLAIMER -->
+<section class="disc">
+  <h2>7. 리스크 및 유의사항</h2>
+  <ul>
+    <li><b>패러다임 전환 리스크(상방):</b> HBM 공급제약이 장기화되면 "이번엔 다르다"가 실현되어, 조정 없이 추가 상승할 수 있음. → 이 때문에 <b>완전 현금(0%)보다 1단계 소량 참여</b>를 권고.</li>
+    <li><b>데이터 신뢰도:</b> 본 리포트 수치는 공개 웹 데이터 스크래핑 기반으로 소스 간 편차(PER 5.7~9배, 연간 영업이익 전망 100조~279조 등)가 큼. 실제 투자 전 증권사 정식 리포트·공시 확인 필수.</li>
+    <li><b>거시 리스크:</b> AI 캐펙스 둔화, 환율, 미·중 규제, 메모리 공급과잉 전환 시 시나리오 전면 재검토 필요.</li>
+  </ul>
+  <p style="margin-top:10px"><b>본 문서는 투자 권유가 아니며, 정보 제공 목적의 참고자료입니다. 모든 투자 판단과 책임은 투자자 본인에게 있습니다.</b></p>
+</section>
+
+<!-- SOURCES -->
+<section class="src">
+  <h2>참고 출처</h2>
+  <ul>
+    <li><a href="https://www.investing.com/equities/sk-hynix-inc">Investing.com — SK Hynix 주가/과거데이터</a></li>
+    <li><a href="https://simplywall.st/stocks/kr/semiconductors/kose-a000660/sk-hynix-shares">Simply Wall St — 밸류에이션/내재가치</a></li>
+    <li><a href="https://news.skhynix.co.kr/q1-2026-business-results/">SK하이닉스 뉴스룸 — 26.1Q 실적</a></li>
+    <li><a href="https://news.skhynix.co.kr/2026-market-outlook/">SK하이닉스 뉴스룸 — 2026 메모리 슈퍼사이클 전망</a></li>
+    <li><a href="https://www.economytribune.co.kr/news/articleView.html?idxno=3901749">이코노미트리뷴 — 메모리 사이클·PBR 재평가</a></li>
+    <li><a href="https://newsroom.stockplus.com/breaking-news/16174">스톡플러스 — 선행 PER 삼성 추월</a></li>
+    <li><a href="https://dealsite.co.kr/articles/161902">딜사이트 — PER로 본 삼전닉스</a></li>
+    <li><a href="https://www.sks.co.kr/data1/research/qna_file/20251102145154208_0_ko.pdf">SK증권 — New paradigm, New multiple</a></li>
+    <li><a href="https://www.tradingkey.com/analysis/stocks/us-stocks/261690749-memory-stock-samsung-sk-hynix-hbm-tradingkey">TradingKey — Memory Stocks: Samsung·SK hynix·Micron</a></li>
+    <li><a href="https://marketdigests.com/micron-technology-mu-stock-analysis-2026/">Market Digests — Micron 2026 분석</a></li>
+  </ul>
+</section>
+
+<footer>
+  EQUITY RESEARCH · SK하이닉스 종합 분석 리포트 · 작성일 2026.06.21 · 본 자료는 정보제공용 참고자료이며 투자 권유가 아닙니다.
+</footer>
+
+</div>
+</body>
+</html>
